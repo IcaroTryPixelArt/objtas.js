@@ -10,3 +10,5 @@ fs.writeFileSync('dados.json', JSON.stringify(usuarios, null, 2));
 
 console.log("Usuários cadastrados");
 console.log(usuarios);
+
+//slla
