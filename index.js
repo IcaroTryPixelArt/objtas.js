@@ -1,14 +1,21 @@
+const prompt = require('prompt-sync')();
 const fs = require('fs');
 
-const dados = fs.readFileSync('dados.json', 'utf-8');
-const usuarios = JSON.parse(dados);
+let dados = fs.readFileSync('dados.json', 'utf-8');
+let usuarios = JSON.parse(dados);
 
 //usuarios.sala = 4;
 
-usuarios.push({id : 3, nome : "carlos", idade : 14, sala : 23});
+const nome = prompt("digitte lo nombre: ");
+const idade = parseInt(prompt("digite la idade: ")); //parseInt: converte uma string para um innteiro
+const sala = parseInt(prompt("onde tu estuda: "));
+
+const novoUsuário = {
+        id: usuarios.length + 1,
+        nome,
+        idade,
+        sala
+};
+
+usuarios.push(novoUsuário);
 fs.writeFileSync('dados.json', JSON.stringify(usuarios, null, 2));
-
-console.log("Usuários cadastrados");
-console.log(usuarios);
-
-//slla
